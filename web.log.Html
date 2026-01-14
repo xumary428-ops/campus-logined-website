@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2026 El Rahma Campus fest</title>
+  <style>
+    :root{
+      --bg: #f4ffed;
+      --primary: #6b6b26;
+      --accent: #03ff42;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --surface: #ffffff;
+      --ring: rgba(0, 136, 255, 0.18);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 450px at 10% 10%, #5ca9f1 0%, #65a2e8 50%, #175fb7 100%),
+        linear-gradient(180deg, #0b1a2b 0%, #0b1a2b 100%);
+    }
+
+    /* Header hero */
+    .hero{
+      position: relative;
+      padding: 4.5rem 1.25rem 3rem;
+      text-align: center;
+      color: #e5e7eb;
+      overflow: hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(600px 300px at 70% -10%, rgba(255,183,3,0.18) 0%, transparent 60%),
+                  radial-gradient(500px 260px at 20% 110%, rgba(15,76,129,0.35) 0%, transparent 65%);
+      pointer-events:none;
+    }
+    .brand{
+      display:inline-flex; align-items:center; gap:.5rem;
+      font-weight:600; letter-spacing:.4px; color:#bfdbfe;
+      background: rgba(15,76,129,0.18); border:1px solid rgba(191,219,254,.2);
+      padding:.4rem .6rem; border-radius:999px;
+      backdrop-filter: blur(6px);
+    }
+    .brand-dot{width:.5rem; height:.5rem; border-radius:50%; background: var(--accent); box-shadow:0 0 12px rgba(255,183,3,.7)}
+    .hero h1{
+      margin:1rem auto .75rem;
+      font-size: clamp(1.8rem, 4.8vw, 3rem);
+      line-height:1.1;
+      color:#f8fafc;
+      letter-spacing: .4px;
+    }
+    .hero p{
+      margin:.25rem auto 1.5rem;
+      max-width: 60ch;
+      color:#cbd5e1;
+      font-size: clamp(1rem, 2.6vw, 1.125rem);
+    }
+    .hero .cta{
+      display:inline-flex; gap:.75rem; flex-wrap:wrap; justify-content:center
+    }
+    .btn{
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: .75rem;
+      padding: .9rem 1.25rem;
+      transition: transform .08s ease, box-shadow .18s ease, background .2s ease;
+    }
+    .btn-primary{
+      background: linear-gradient(180deg, #ffbe3b 0%, #ffb703 100%);
+      color:#1a1a1a;
+      box-shadow: 0 10px 22px rgba(255,183,3,.28), 0 2px 6px rgba(0,0,0,.18);
+    }
+    .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 14px 26px rgba(255,183,3,.34), 0 3px 8px rgba(0,0,0,.22)}
+    .btn-secondary{
+      background: rgba(255,255,255,.08);
+      color:#e5e7eb; border:1px solid rgba(229,231,235,.2);
+      backdrop-filter: blur(8px);
+    }
+    .btn-secondary:hover{ background: rgba(255,255,255,.12)}
+
+    /* Card container */
+    .container{
+      max-width: 1000px;
+      margin: -2rem auto 2.5rem;
+      padding: 0 1rem;
+    }
+    .card{
+      background: var(--surface);
+      border-radius: 1rem;
+      box-shadow:
+        0 10px 30px rgba(0,0,0,.08),
+        0 1px 0 rgba(255,255,255,.6) inset;
+      border: 1px solid rgba(2, 8, 23, .08);
+      overflow: hidden;
+    }
+    .card-header{
+      padding: 1rem 1.25rem;
+      display:flex; align-items:center; justify-content:space-between; gap:.75rem;
+      border-bottom: 1px solid rgba(2, 8, 23, .06);
+      background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:.5rem;
+      color:#a8d6ff; font-weight:600;
+      background:#e3f2ff; border:1px solid #cde9ff;
+      padding:.45rem .65rem; border-radius:.6rem;
+    }
+    .badge svg{width:18px; height:18px}
+
+    /* Grid sections */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      padding: 1.25rem;
+    }
+    @media (max-width: 780px){ .grid{ grid-template-columns: 1fr } }
+
+    .section{
+      border: 1px solid rgba(2, 8, 23, .06);
+      border-radius: .75rem;
+      padding: 1rem;
+      background: #ffffff;
+    }
+    .section h3{
+      margin:.25rem 0 .5rem;
+      font-size: 1.1rem;
+      color:#0f172a;
+    }
+    .item{ display:flex; gap:.75rem; align-items:flex-start; padding:.35rem 0 }
+    .item-icon{
+      width:34px; height:34px; border-radius:.6rem;
+      display:grid; place-items:center;
+      background:#f1f5f9; border:1px solid #e2e8f0;
+      color:#0f4c81;
+    }
+    .item p{ margin:.15rem 0; color:#374151 }
+    .muted{ color: var(--muted) }
+
+    /* Description */
+    .desc{
+      padding: 0 1.25rem 1.25rem;
+    }
+    .desc p{
+      margin:0; line-height:1.7; color:#334155; font-size:1.02rem;
+    }
+
+    /* Footer */
+    footer{
+      text-align:center; color:#94a3b8; font-size:.95rem;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .footer-links{
+      display:inline-flex; gap:1rem; flex-wrap:wrap; align-items:center; justify-content:center;
+      margin-top:.5rem;
+    }
+    .footer-links a{ color:#bfdbfe; text-decoration:none }
+    .footer-links a:hover{ text-decoration:underline }
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <header class="hero" aria-label="Pengantar acara">
+    <div class="brand">
+      <span class="brand-dot"></span>
+       Campus fest
+    </div>
+    <h1>Campus technology event 2026</h1>
+    <p>Dot forget, Join joy feast this year with top university event, visit El Rahma university for get interest informationc <p>click login button for join this event</p>
+    </p>
+    <div class="cta">
+      <a href="#daftar" class="btn btn-primary">Get login</a>
+      <a href="#detail" class="btn btn-secondary">read last history</a>
+    </div>
+  </header>
+
+  <!-- Card content -->
+  <main class="container">
+    <section class="card" id="detail" aria-label="Detail acara">
+      <div class="card-header">
+        <div class="badge">
+          <!-- Calendar Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          official campus event
+        </div>
+        <span class="muted">everyone visitor</span>
+      </div>
+
+      <div class="grid">
+        <div class="section">
+          <h3>Time and date</h3>
+          <div class="item">
+            <div class="item-icon">🗓️</div>
+            <p>Saturday, 15st March 2026</p>
+          </div>
+          <div class="item">
+            <div class="item-icon">⏰</div>
+            <p>09:00Am – 05:00Pm</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Locate and parking area</h3>
+          <div class="item">
+            <div class="item-icon">📍</div>
+            <p>Aula Utama, EL Rahma universisy, Bogor, west java</p>
+          </div>
+          <div class="item">
+            <div class="item-icon">🚌</div>
+            <p class="muted">Transport: public transport, plane, helicopter, parking availble on kelurahan roff</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Highlight</h3>
+          <div class="item">
+            <div class="item-icon">🎤</div>
+            <p>Publlic speaking event</p>
+          </div>
+          <div class="item">
+            <div class="item-icon">🍜</div>
+            <p>Nasi kotak special edition</p>
+          </div>
+          <div class="item">
+            <div class="item-icon">🎓</div>
+            <p>Inspirative seminar & carrer sharing</p>
+          </div>
+          <div class="item">
+            <div class="item-icon">🏆</div>
+            <p>Faculity competition show</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Fasility</h3>
+          <div class="item">
+            <div class="item-icon">💳</div>
+            <p>registration & online payment</p>
+          </div>
+          <div class="item">
+            <div class="item-icon">🧑‍🦽</div>
+            <p>disability frendly</p>
+          </div>
+          <div class="item">
+            <div class="item-icon">📶</div>
+            <p>6G Band WI-FI & satelite internet</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="desc">
+        <h3>Event describe</h3>
+        <p>
+          
+          Uniersity special event 2026 this is celebrate of creatviry studend and public, inovation and togethering.
+          an full day event you can found fashionshow open with inspirative figure, comunity workshow,
+          and alumi section for share inspired experience 
+        </p>
+      </div>
+    </section>
+
+    <!-- Registration anchor -->
+    <section id="daftar" class="card" aria-label="Pendaftaran">
+      <div class="card-header">
+        <strong>Registration</strong>
+        <span class="muted">Limited Acess</span>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr;">
+        <div class="section">
+          <form action="#" method="post">
+            <label class="item" style="flex-direction:column;">
+              <section id="register" class="card" aria-label="Registration">
+  <div class="card-header">
+    <h2>Participant Registration</h2>
+    <!-- Opening info text -->
+    <p id="quota-info">Available quota: 50 participants</p>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr;">
+    <div class="section">
+      <form id="registerForm" action="#" method="post">
+        <!-- keep inputs unchanged -->
+        <label class="item" style="flex-direction:column;">
+          <span class="muted">Full Name</span>
+          <input type="text" name="nama" required 
+            style="margin-top:.4rem;padding:.7rem .8rem;border:1px solid #e5e" 
+            onfocus="this.style.boxShadow='0 0 0 4px var(--ring)';" 
+            onblur="this.style.boxShadow='0 0 0 4px transparent';"/>
+        </label>
+
+        <label class="item" style="flex-direction:column;">
+          <span class="muted">Email</span>
+          <input type="email" name="email" required 
+            pattern="^[^@]+@[^@]+\.[^@]+$"
+            title="Email must contain @ and be valid"
+            style="margin-top:.4rem;padding:.7rem .8rem;border:1px solid #e5e" 
+            onfocus="this.style.boxShadow='0 0 0 4px var(--ring)';" 
+            onblur="this.style.boxShadow='0 0 0 4px transparent';"/>
+        </label>
+
+        <label class="item" style="flex-direction:column;">
+          <span class="muted">Faculty</span>
+          <input type="text" name="fakultas" required
+            style="margin-top:.4rem;padding:.7rem .8rem;border:1px solid #e5e" 
+            onfocus="this.style.boxShadow='0 0 0 4px var(--ring)';" 
+            onblur="this.style.boxShadow='0 0 0 4px transparent';"/>
+        </label>
+
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem">
+          <button type="submit" class="btn btn-primary">Submit Registration</button>
+          <a href="#detail" class="btn btn-secondary">View Activity</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+  let quota = 50; // maximum participants
+  let registeredCount = 0;
+
+  const form = document.getElementById('registerForm');
+  const quotaInfo = document.getElementById('quota-info');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    if (registeredCount < quota) {
+      registeredCount++;
+      quotaInfo.textContent = `Available quota: ${quota - registeredCount} participants`;
+
+      alert("Registration successful! Thank you for registering.");
+    } else {
+      alert("Sorry, registration is closed. Quota full (50 participants).");
+      quotaInfo.textContent = "Registration closed. Quota full.";
+    }
+  });
+</script>
+
+<!-- Existing form buttons remain above -->
+<div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem">
+  <button type="submit" class="btn btn-primary">Submit Registration</button>
+  <a href="#detail" class="btn btn-secondary">View Activity</a>
+</div>
+
+<!-- New image input styled like iPhone card -->
+<label class="item" style="flex-direction:column;margin-top:1.5rem;">
+  <span class="muted">Upload Image (your profile 1:1) this can help for conected with other visitor and protect ur identitiy</span>
+  <input type="file" name="image" accept="image/*"
+    style="
+      margin-top:.4rem;
+      padding:.7rem .8rem;
+      border:1px solid #2e86cf;
+      border-radius:20px; /* rounded corners like iPhone */
+      background:linear-gradient(135deg,#4c99d8,#2a9ce3); /* soft iOS-style background */
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    "/>
+</label>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer aria-label="Informasi tambahan">
+    Hosted by El Rahma universisy
+    <div class="footer-links">
+      <a href="#detail">Details</a>
+      <a href="#daftar">Login</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
